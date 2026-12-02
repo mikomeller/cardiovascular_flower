@@ -1,6 +1,6 @@
 <!--
 Author:    Miko Meller
-Version:   0.1.3
+Version:   0.1.4
 Purpose:   Plan and progress tracker for CardioFlow Agent (hackathon build + long-term roadmap)
 Filename:  todo.md
 Pathname:  cardiovascular_flower/doc/tasks/todo.md
@@ -22,8 +22,10 @@ Pathname:  cardiovascular_flower/doc/tasks/todo.md
 - [x] Automatic solver monitoring: every `run_wave1d` checks its own log (`monitor` in the result + `check_log (auto monitor)` in the trace), so criterion 5 holds even if the model skips `check_log`
 - [x] `OpenCardioFlow.pdf` moved to `project_description/`
 - [x] Tests: 4 smoke tests pass. Nebius HTTP path tested against a local OpenAI-compatible stub
-- [ ] **Live run with NEBIUS_API_KEY** (owner) → keep the `runs/` report as evidence
-- [ ] Make the repo public, record the demo video, submit the form (owner), see `doc/submission.md`
+- [x] **Live run with NEBIUS_API_KEY** (owner): report kept in `runs/20261202-150508_0014_H_AO_COA/` (Nemotron 3 Super + Nemotron 3.5 Super VL)
+- [x] Repo is public
+- [x] Demo video (2:08, 1080p, no audio) built from the live run: `hackatons/1_20261202_hack_accel/cardioflow_demo.mp4`
+- [ ] Submit the form (owner), see `doc/submission.md`
 
 ## Next (after the hackathon)
 - [ ] AortaCFD/OpenFOAM 12 adapter (Docker), with the agent choosing ROM vs 3D by accuracy and time budget
