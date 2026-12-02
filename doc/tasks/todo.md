@@ -1,6 +1,6 @@
 <!--
 Author:    Miko Meller
-Version:   0.1.4
+Version:   0.1.5
 Purpose:   Plan and progress tracker for CardioFlow Agent (hackathon build + long-term roadmap)
 Filename:  todo.md
 Pathname:  cardiovascular_flower/doc/tasks/todo.md
@@ -24,7 +24,7 @@ Pathname:  cardiovascular_flower/doc/tasks/todo.md
 - [x] Tests: 4 smoke tests pass. Nebius HTTP path tested against a local OpenAI-compatible stub
 - [x] **Live run with NEBIUS_API_KEY** (owner): report kept in `runs/20261202-150508_0014_H_AO_COA/` (Nemotron 3 Super + Nemotron 3.5 Super VL)
 - [x] Repo is public
-- [x] Demo video (2:08, 1080p, no audio) built from the live run: `hackatons/1_20261202_hack_accel/cardioflow_demo.mp4`
+- [x] Demo video (2:08, 1080p, no audio) built from the live run: `hackatons/1_20261202_hack_accel/cardioflow_demo.mp4` (rebuild: `uv run python hackatons/1_20261202_hack_accel/make_video.py`)
 - [ ] Submit the form (owner), see `doc/submission.md`
 
 ## Next (after the hackathon)
