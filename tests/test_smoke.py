@@ -1,6 +1,6 @@
 """
 Author:   Miko Meller
-Version:  0.1.0
+Version:  0.1.1
 Purpose:  Smoke tests: geometry extraction, ROM, divergence detection + recovery, full mock agent run.
 Filename: test_smoke.py
 Pathname: cardiovascular_flower/tests/test_smoke.py
@@ -39,3 +39,11 @@ def test_mock_agent_end_to_end(tmp_path):
     rep = CardioFlowAgent(MockBackend(), CASES, tmp_path, emit=lambda *_: None).run("test", "0014_H_AO_COA")
     text = rep.read_text()
     assert "Validation" in text and "FAIL" not in text and (rep.parent / "pressure_drop.png").exists()
+
+
+def test_monitor_is_automatic(tmp_path):
+    agent = CardioFlowAgent(MockBackend(), CASES, tmp_path, emit=lambda *_: None)
+    res = agent.tool("run_wave1d", {"case": "0014_H_AO_COA", "cfl": 1.6})
+    assert res["monitor"]["status"] == "diverged" and "time step" in res["monitor"]["advice"]
+    rep = agent.run("test", "0014_H_AO_COA")
+    assert "(auto monitor)" in rep.read_text()

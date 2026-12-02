@@ -1,6 +1,6 @@
 """
 Author:   Miko Meller
-Version:  0.1.2
+Version:  0.1.3
 Purpose:  LLM backends behind one interface (chat + vision):
           - nebius: NVIDIA Nemotron 3 Super 120B-A12B (default) via Nebius Token Factory (OpenAI-compatible,
             stdlib HTTP); optional separate VL model (e.g. Nemotron 3.5 Super VL) for figure reading
@@ -129,10 +129,8 @@ class MockBackend:
             {"thought": "Extract coarctation geometry.", "tool": "geometry_metrics", "args": {"case": case_id}},
             {"thought": "Run 1D pulse-wave model (aggressive time step).", "tool": "run_wave1d",
              "args": {"case": case_id, "cfl": 1.6}},
-            {"thought": "Monitor the solver log.", "tool": "check_log", "args": {}},
-            {"thought": "Diverged - halve the time step and re-run.", "tool": "run_wave1d",
+            {"thought": "Monitor reports divergence - halve the time step and re-run.", "tool": "run_wave1d",
              "args": {"case": case_id, "cfl": 0.8}},
-            {"thought": "Confirm convergence.", "tool": "check_log", "args": {}},
             {"thought": "Pressure gradient and WSS.", "tool": "run_rom", "args": {"case": case_id}},
             {"thought": "What-if: virtual repair.", "tool": "run_rom",
              "args": {"case": case_id, "scenario": "virtual_repair"}},

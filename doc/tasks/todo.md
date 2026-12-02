@@ -1,6 +1,6 @@
 <!--
 Author:    Miko Meller
-Version:   0.1.2
+Version:   0.1.3
 Purpose:   Plan and progress tracker for CardioFlow Agent (hackathon build + long-term roadmap)
 Filename:  todo.md
 Pathname:  cardiovascular_flower/doc/tasks/todo.md
@@ -19,7 +19,9 @@ Pathname:  cardiovascular_flower/doc/tasks/todo.md
 - [x] Prompts externalised in `prompts/` (system, tools.json, summary, vision, hackathon_scope), ready for the final system prompt
 - [ ] Insert the final hackathon system prompt into `prompts/system_prompt.md` (keep the JSON protocol and tool list)
 - [x] Switched to **uv** (`uv sync`, `uv run`, `uv.lock`); requires-python >= 3.11 (needed by flwr); `uv run flwr build` succeeds (LICENSE + flwr dependency added; STL/CSV fetched at runtime because the bundle holds text files only)
-- [x] Tests: 3 smoke tests pass. Nebius HTTP path tested against a local OpenAI-compatible stub
+- [x] Automatic solver monitoring: every `run_wave1d` checks its own log (`monitor` in the result + `check_log (auto monitor)` in the trace), so criterion 5 holds even if the model skips `check_log`
+- [x] `OpenCardioFlow.pdf` moved to `project_description/`
+- [x] Tests: 4 smoke tests pass. Nebius HTTP path tested against a local OpenAI-compatible stub
 - [ ] **Live run with NEBIUS_API_KEY** (owner) → keep the `runs/` report as evidence
 - [ ] Make the repo public, record the demo video, submit the form (owner), see `doc/submission.md`
 

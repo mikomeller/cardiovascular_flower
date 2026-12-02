@@ -1,6 +1,6 @@
 """
 Author:   Miko Meller
-Version:  0.1.2
+Version:  0.1.3
 Purpose:  CardioFlow agent: LLM-planned tool loop (JSON action protocol, works with any chat model) over the
           physics tools, with solver monitoring, automatic recovery, a mandatory validation gate and report.
 Filename: agent.py
@@ -41,13 +41,14 @@ Tools:
 - list_cases {} : available cases
 - inspect_case {"case": str} : inputs (flow waveform, outlets, flow split, blood properties)
 - geometry_metrics {"case": str, "override_min_diameter_mm": float (optional)} : coarctation geometry from STL
-- run_wave1d {"case": str, "cfl": float} : 1D pulse-wave solver; CFL must be <= 1 for stability
+- run_wave1d {"case": str, "cfl": float} : 1D pulse-wave solver; CFL must be <= 1 for stability; its log is checked
+  automatically and returned as "monitor" (status + advice)
 - check_log {"log_path": str (optional, default last run)} : monitor solver log, detect divergence
 - run_rom {"case": str, "scenario": "baseline" | "virtual_repair"} : pressure drop, velocity, WSS
 - validate {"case": str} : physics validation gate (mass conservation, ranges, consistency, benchmark)
 - interpret_image {"path": str (optional), "question": str (optional)} : vision model reads a CFD figure
 - write_report {"case": str} : plots + Markdown report
-Rules: inspect -> geometry -> run_wave1d -> check_log (if diverged: reduce cfl and re-run) -> run_rom baseline
+Rules: inspect -> geometry -> run_wave1d -> read "monitor" (if diverged: reduce cfl and re-run) -> run_rom baseline
 and virtual_repair -> validate -> interpret_image -> write_report -> final. Never invent numbers."""
 
 
@@ -108,6 +109,7 @@ class CardioFlowAgent:
             res = run_wave1d(self._case(case), self._geom(case),
                              self.state["out"] / f"log.wave1d_cfl{cfl:.2f}", cfl=cfl)
             self.state["last_log"] = res["log_path"]
+            res["monitor"] = check_log(res["log_path"])  # automatic monitoring of every solver run
             if res["status"] == "converged":
                 self.state["wave"] = res
             return res
@@ -166,8 +168,17 @@ class CardioFlowAgent:
                 res, status = {"error": f"{type(e).__name__}: {e}"}, "error"
             self.trace.append({"tool": name, "args": args, "status": status})
             self.emit(f"     <- {status}")
+            self._log_monitor(res)
             msgs.append({"role": "user", "content": f"TOOL_RESULT {name}: {json.dumps(res)[:3500]}"})
         return self._finish(request, case, final)
+
+    def _log_monitor(self, res) -> None:
+        """Record the automatic log check that accompanies every solver run."""
+        mon = res.get("monitor") if isinstance(res, dict) else None
+        if mon:
+            self.trace.append({"tool": "check_log", "args": {"log_path": Path(mon["log_path"]).name},
+                               "status": f"{mon['status']} (auto monitor)"})
+            self.emit(f"     [monitor] {mon['status']}: {mon['advice']}")
 
     def _finish(self, request: str, case: str, final: str) -> Path:
         # mandatory gates: a result is never reported without ROM + validation
@@ -182,8 +193,9 @@ class CardioFlowAgent:
                 self.trace.append({"tool": tool, "args": args, "status": "auto (validation gate)"})
         if "wave" not in self.state:
             self.emit("[gate] running stable 1D solve (CFL 0.8)")
-            self.tool("run_wave1d", {"case": case, "cfl": 0.8})
+            res = _public(self.tool("run_wave1d", {"case": case, "cfl": 0.8}))
             self.trace.append({"tool": "run_wave1d", "args": {"cfl": 0.8}, "status": "auto (validation gate)"})
+            self._log_monitor(res)
             self.state["validation"] = validate(case, self.state["geom"], self.state["rom"],
                                                 self.state.get("wave"), self.cases_dir)
         s = self.state
