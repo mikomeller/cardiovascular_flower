@@ -1,9 +1,9 @@
 <!--
 Author:    Miko Meller
-Version:   0.1.1
+Version:   0.1.2
 Purpose:   Task plan and progress tracker for the CardioFlow Agent market-needs research
 Filename:  todo.md
-Pathname:  cardiovascular-flower/market_research/todo.md
+Pathname:  cardiovascular_flower/market_research/todo.md
 -->
 
 # Market Needs Research: Task Plan
@@ -44,7 +44,7 @@ Redirect (2026-12-02, mid-task): focus on **who buys a trained cardiovascular mo
 - [x] No new root folders created
 
 ## Results
-- `market_needs.md` v0.1.1 (477 lines). Main finding: the first paying buyers of a trained aortic model are **device makers** and **pharma/CROs**. Clinics and telemonitoring follow after CE marking. Wearable makers are partners first. Insurers and DiGA come in phase 3.
+- `market_needs.md` v0.1.2 (477 lines; v0.1.2 = header `Pathname` updated after the folder was renamed to `cardiovascular_flower`). Main finding: the first paying buyers of a trained aortic model are **device makers** and **pharma/CROs**. Clinics and telemonitoring follow after CE marking. Wearable makers are partners first. Insurers and DiGA come in phase 3.
 - Key caveats: cuffless BP is good enough for trends, not for clinical decisions (ESC 2026). A freedom-to-operate check on the Siemens patent is needed. All [A] assumptions still need validating in interviews (hypotheses H1–H8).
 
 ## Open next steps (not started)

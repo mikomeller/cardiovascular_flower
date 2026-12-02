@@ -1,12 +1,12 @@
 <!--
 Author:    Miko Meller
-Version:   0.1.1
+Version:   0.1.2
 Purpose:   Market-needs analysis for CardioFlow Agent, focused on who buys the trained
            cardiovascular model (with wearable data as input); clinical problem, customer segments,
            market sizing (TAM/SAM/SOM), competitors, regulation, need-to-feature mapping,
            go-to-market, risks and validation plan. Global scope with EU/Germany focus.
 Filename:  market_needs.md
-Pathname:  cardiovascular-flower/market_research/market_needs.md
+Pathname:  cardiovascular_flower/market_research/market_needs.md
 -->
 
 # CardioFlow Agent: Market Needs Analysis

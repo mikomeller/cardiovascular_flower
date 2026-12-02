@@ -1,0 +1,52 @@
+# Author:   Miko Meller
+# Version:  0.1.2
+# Purpose:  Python package + Flower AgentApp configuration for CardioFlow Agent
+# Filename: pyproject.toml
+# Pathname: cardiovascular_flower/pyproject.toml
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cardioflow"
+version = "0.1.0"
+description = "CardioFlow Agent: agentic, physics-validated aortic hemodynamics (research use only)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24", "matplotlib>=3.7", "flwr>=1.45.0,<2.0", "openai>=2.16.0,<3.0.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+cardioflow = "cardioflow.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cardioflow"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+# ---------------- Flower AgentApp (experimental Flower Agent runtime) ----------------
+[tool.flwr.app]
+publisher = "local"
+fab-format-version = 1
+flwr-version-target = "1.45.0"
+fab-include = [
+  "LICENSE",
+  "flower_agent/**/*.py",
+  "prompts/**",
+  "src/cardioflow/**/*.py",
+  "cases/0014_H_AO_COA/**",
+  "cases/expected_values_aortacfd.json",
+]
+
+[tool.flwr.app.components]
+agentapp = "flower_agent.agent_app:app"
+
+[tool.flwr.app.config.agent]
+input = "Simulate the blood flow through this patient's aorta and calculate pressure gradient, velocity distribution and wall shear stress."
+case = "0014_H_AO_COA"
+model = "nvidia/nemotron-3-super-120b-a12b"

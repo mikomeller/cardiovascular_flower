@@ -1,0 +1,22 @@
+// cardioflow wave1d  nx=121 dx=1.1167e-03 m  dt=1.1167e-04 s  CFL=0.50  c=5.0 m/s  steps=15134
+step     756  t=0.08442  residual=2.381e-03  CFL=0.50  pmax=   59.07 mmHg
+step    1512  t=0.16884  residual=4.763e-04  CFL=0.50  pmax=  137.88 mmHg
+step    2268  t=0.25326  residual=7.035e-06  CFL=0.50  pmax=  159.86 mmHg
+step    3024  t=0.33768  residual=4.242e-04  CFL=0.50  pmax=  142.13 mmHg
+step    3780  t=0.42210  residual=4.593e-04  CFL=0.50  pmax=   97.54 mmHg
+step    4536  t=0.50652  residual=2.880e-04  CFL=0.50  pmax=   76.35 mmHg
+step    5292  t=0.59094  residual=4.498e-04  CFL=0.50  pmax=   57.70 mmHg
+step    6048  t=0.67536  residual=4.966e-04  CFL=0.50  pmax=   40.28 mmHg
+step    6804  t=0.75978  residual=2.884e-04  CFL=0.50  pmax=   29.45 mmHg
+step    7560  t=0.84420  residual=2.029e-04  CFL=0.50  pmax=   26.51 mmHg
+step    8316  t=0.92862  residual=1.731e-03  CFL=0.50  pmax=   75.27 mmHg
+step    9072  t=1.01304  residual=4.099e-04  CFL=0.50  pmax=  148.05 mmHg
+step    9828  t=1.09746  residual=2.745e-05  CFL=0.50  pmax=  166.91 mmHg
+step   10584  t=1.18188  residual=4.231e-04  CFL=0.50  pmax=  147.10 mmHg
+step   11340  t=1.26630  residual=4.700e-04  CFL=0.50  pmax=  100.74 mmHg
+step   12096  t=1.35072  residual=2.929e-04  CFL=0.50  pmax=   78.50 mmHg
+step   12852  t=1.43514  residual=4.528e-04  CFL=0.50  pmax=   59.13 mmHg
+step   13608  t=1.51956  residual=4.973e-04  CFL=0.50  pmax=   41.22 mmHg
+step   14364  t=1.60398  residual=2.967e-04  CFL=0.50  pmax=   30.04 mmHg
+step   15120  t=1.68840  residual=1.928e-04  CFL=0.50  pmax=   26.78 mmHg
+End: run completed.

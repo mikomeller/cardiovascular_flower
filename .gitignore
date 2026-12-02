@@ -1,0 +1,9 @@
+# Author: Miko Meller | Version: 0.1.0 | Purpose: git ignore rules | Filename: .gitignore | Pathname: cardiovascular_flower/.gitignore
+.venv/
+__pycache__/
+*.pyc
+*.fab
+.env
+.pytest_cache/
+.DS_Store
+Icon?

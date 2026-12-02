@@ -1,0 +1,70 @@
+{
+  "_metadata": {
+    "description": "Expected QoI values for AortaCFD benchmark cases. Single source of truth for tests/benchmarks/.",
+    "source": "Wang et al. Table 3 (BPM120 production). Tutorial-coarse values from 2026-04-09 reference run on /media/Elements1.",
+    "verified_2026_05_13": "BPM120 mesh investigation complete. TWO independent levers: (1) cells_per_diameter for bulk uniform refinement (cpd=15→246K, cpd=30→1.17M, cpd=40→2.22M), and (2) surfaceRefinementLevels for near-wall refinement (cpd=15+[1,2]→246K, cpd=15+[2,3]→1.10M — 4.5x more cells with no cpd change). config_paper_reference.json uses lever (2): cpd=15 + surfaceRefinementLevels=[2,3] → 1.10M cells. Mesh character matters: [2,3] puts cells in the boundary layer where WSS sensitivity lives, vs. cpd-only which distributes cells uniformly in the bulk. The paper says '~1.9M cells' without specifying mesh character — 1.10M with the right character is more useful than 2.22M with the wrong character."
+  },
+  "cases": {
+    "BPM120": {
+      "production_standard": {
+        "config": "cases_input/BPM120/config.json",
+        "profile": "standard",
+        "_comment": "Wang et al. Table 3 reference. Cell-count range reflects what current code actually produces (246K legacy / 317K adaptive_span); paper's 1.9M unverified on this codebase.",
+        "expected": {
+          "pressure_drop_mean_mmhg": {"value": 11.26, "tolerance_rel": 0.05},
+          "tawss_p99_pa":           {"value": 14.12, "tolerance_rel": 0.10},
+          "osi_mean_masked":        {"value": null,  "tolerance_abs": 0.02, "_comment": "value pending; placeholder for tolerance shape"}
+        },
+        "mesh_cells_min": 1000000,
+        "mesh_cells_max": 1300000,
+        "_mesh_note": "Reproduce via cases_input/BPM120/config_paper_reference.json (cpd=15 + surfaceRefinementLevels=[2,3], verified 1.10M cells 2026-05-13). Default config.json uses cpd=15 + [1,2] (~246K cells) for fast onboarding and is NOT the paper reference. Slightly below paper's 1.9M cell-count claim but the more physically meaningful interpretation — coarse bulk + fine near walls, vs. earlier cpd=40 attempt which gave 2.22M uniformly-finer cells (wrong character for WSS-sensitive geometry)."
+      },
+      "production_robust": {
+        "config": "cases_input/BPM120/config.json (with numerics.profile=robust)",
+        "profile": "robust",
+        "_comment": "First-order schemes give a sharper resolved coarctation peak → ~27% higher TAWSS p99 than standard. Pressure drop ~4% lower. Per Wang et al. Table 3 scheme-sensitivity.",
+        "expected": {
+          "pressure_drop_mean_mmhg": {"value": 10.82, "tolerance_rel": 0.05},
+          "tawss_p99_pa":           {"value": 17.88, "tolerance_rel": 0.10}
+        },
+        "mesh_cells_min": 1000000,
+        "mesh_cells_max": 1300000,
+        "_mesh_note": "Reproduce via cases_input/BPM120/config_paper_reference.json (cpd=15 + surfaceRefinementLevels=[2,3], verified 1.10M cells 2026-05-13). Default config.json uses cpd=15 + [1,2] (~246K cells) for fast onboarding and is NOT the paper reference. Slightly below paper's 1.9M cell-count claim but the more physically meaningful interpretation — coarse bulk + fine near walls, vs. earlier cpd=40 attempt which gave 2.22M uniformly-finer cells (wrong character for WSS-sensitive geometry)."
+      },
+      "production_precise": {
+        "config": "cases_input/BPM120/config.json (with numerics.profile=precise)",
+        "profile": "precise",
+        "_comment": "LUST + backward (an earlier CrankNicolson 0.9 variant was dropped after oscillations with Windkessel outlets); closest to standard but slightly different TAWSS due to lower numerical diffusion. Per Wang et al. Table 3.",
+        "expected": {
+          "pressure_drop_mean_mmhg": {"value": 11.32, "tolerance_rel": 0.05},
+          "tawss_p99_pa":           {"value": 13.99, "tolerance_rel": 0.10}
+        },
+        "mesh_cells_min": 1000000,
+        "mesh_cells_max": 1300000,
+        "_mesh_note": "Reproduce via cases_input/BPM120/config_paper_reference.json (cpd=15 + surfaceRefinementLevels=[2,3], verified 1.10M cells 2026-05-13). Default config.json uses cpd=15 + [1,2] (~246K cells) for fast onboarding and is NOT the paper reference. Slightly below paper's 1.9M cell-count claim but the more physically meaningful interpretation — coarse bulk + fine near walls, vs. earlier cpd=40 attempt which gave 2.22M uniformly-finer cells (wrong character for WSS-sensitive geometry)."
+      },
+      "tutorial_coarse": {
+        "config": "cases_input/BPM120/config_tutorial_coarse.json",
+        "profile": "not recorded",
+        "_profile_note": "The profile of the 9 April 2026 run was not logged; this record said standard, the config file says robust (checked 23 Nov 2026). Do not use these values to compare profiles.",
+        "_reference_run": "output/BPM120/run_20260409_195511 (on /media/Elements1 backup, 109,597 cells, 1 cycle = 0.5s, wall ~1h46m on 8 cores). QoIs extracted via v1.2.0 --postprocess.",
+        "_use": "Live-solver benchmark validation for v1.2.0. Full production benchmark (Wang et al. Table 3) deferred to v1.2.1 (requires ~10-25 h HPC run).",
+        "expected": {
+          "pressure_drop_mean_mmhg":               {"value":  9.20, "tolerance_rel": 0.10, "_comment": "cycle-averaged across all 4 outlets"},
+          "wss_p99_pa":                            {"value":  1.79, "tolerance_rel": 0.20, "_comment": "mesh-sensitive on 109K cells; wider tolerance"},
+          "per_outlet_pressure_drop_mmhg.outlet4": {"value": 27.71, "tolerance_rel": 0.15, "_comment": "coarctation jet — clinically meaningful"}
+        },
+        "mesh_cells_min": 95000,
+        "mesh_cells_max": 130000,
+        "cycles_min": 1,
+        "tawss_expected": false
+      }
+    },
+    "0014_H_AO_COA": {
+      "_status": "TODO — pediatric coarctation case (SimVascular VMR), tracked since v1.2.1. Populate with LES+robust profile reference run."
+    },
+    "VOL04": {
+      "_status": "TODO — adult aorta with MAPPED_PROFILE inlet. R4 of config matrix verified solver convergence (6h wall on 8 cores for t=0→0.05s); full benchmark values pending."
+    }
+  }
+}

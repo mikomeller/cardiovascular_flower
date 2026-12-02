@@ -1,0 +1,61 @@
+{
+  "protocol": "Reply with exactly one JSON object: {\"thought\",\"tool\",\"args\"} or {\"final\"}",
+  "tools": [
+    {
+      "name": "list_cases",
+      "args": {}
+    },
+    {
+      "name": "inspect_case",
+      "args": {
+        "case": "str"
+      }
+    },
+    {
+      "name": "geometry_metrics",
+      "args": {
+        "case": "str",
+        "override_min_diameter_mm": "float, optional"
+      }
+    },
+    {
+      "name": "run_wave1d",
+      "args": {
+        "case": "str",
+        "cfl": "float <= 1 for stability"
+      }
+    },
+    {
+      "name": "check_log",
+      "args": {
+        "log_path": "str, optional (default: last run)"
+      }
+    },
+    {
+      "name": "run_rom",
+      "args": {
+        "case": "str",
+        "scenario": "baseline | virtual_repair"
+      }
+    },
+    {
+      "name": "validate",
+      "args": {
+        "case": "str"
+      }
+    },
+    {
+      "name": "interpret_image",
+      "args": {
+        "path": "str, optional",
+        "question": "str, optional"
+      }
+    },
+    {
+      "name": "write_report",
+      "args": {
+        "case": "str"
+      }
+    }
+  ]
+}

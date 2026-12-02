@@ -1,0 +1,3 @@
+// cardioflow wave1d  nx=121 dx=1.1167e-03 m  dt=3.5733e-04 s  CFL=1.60  c=5.0 m/s  steps=4729
+step      37  t=0.01322  residual=nan  CFL=1.60
+--> FATAL ERROR: solution diverged (non-finite or exploding pressure) at step 37, t=0.01322 s. Courant number 1.60 exceeds the explicit stability limit 1.0.
